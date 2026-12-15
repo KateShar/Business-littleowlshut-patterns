@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://patterns.littleowlshut.com/sitemap.xml

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LittleOwlsHut Patterns · crochet and knitting patterns</title><meta name="description" content="Crochet and knitting patterns by LittleOwlsHut designers. Instant PDF download in your language, secure checkout."></head><body><title>LittleOwlsHut Patterns</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LittleOwlsHut Patterns · crochet and knitting patterns</title><meta name="description" content="Crochet and knitting patterns by LittleOwlsHut designers. Instant PDF download in your language, secure checkout."><link rel="canonical" href="https://patterns.littleowlshut.com/"></head><body><title>LittleOwlsHut Patterns</title>
 <meta name="description" content="Crochet and amigurumi patterns by LittleOwlsHut designers, with filters by skill level, designer, hook size, language and occasion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,8 +372,8 @@ body.pp .mbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:2
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#/"><img class="logo" src="logo.png" alt="" width="45" height="40">LittleOwlsHut <span>Patterns</span></a>
-    <nav aria-label="Main"><a href="#/" data-t="nav_all">All patterns</a><a href="#/?cat=Dolls" data-t="nav_dolls">Dolls</a><a href="#/?cat=Halloween" data-t="nav_halloween">Halloween</a><a href="#/?cat=Christmas" data-t="nav_christmas">Christmas</a></nav>
+    <a class="brand" href="./"><img class="logo" src="logo.png" alt="" width="45" height="40">LittleOwlsHut <span>Patterns</span></a>
+    <nav aria-label="Main"><a href="./" data-t="nav_all">All patterns</a><a href="./?cat=Dolls" data-t="nav_dolls">Dolls</a><a href="./?cat=Halloween" data-t="nav_halloween">Halloween</a><a href="./?cat=Christmas" data-t="nav_christmas">Christmas</a></nav>
     <div class="prefs">
       <button class="setbtn" id="setBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span id="setSum"></span></button>
       <button class="basket" id="basketBtn" type="button"><span data-t="basket">Basket</span><b id="count">0</b></button>
@@ -656,8 +656,8 @@ let timer;
 
 /* ---------- gallery ---------- */
 const HOOKS = [["fine","≤ 1.5 mm",m=>m<=1.5],["mid","1.75–2.5 mm",m=>m>1.5&&m<=2.5],["thick","3 mm +",m=>m>2.5]];
-function params(){ const q = location.hash.split("?")[1]||""; return Object.fromEntries(new URLSearchParams(q)); }
-function setParams(p){ const q = new URLSearchParams(Object.entries(p).filter(([,v])=>v)).toString(); location.hash = "#/" + (q?"?"+q:""); }
+function params(){ const q = location.search.slice(1); return Object.fromEntries(new URLSearchParams(q)); }
+function setParams(p){ const q = new URLSearchParams(Object.entries(p).filter(([,v])=>v)).toString(); nav(ROOT + (q?"?"+q:"")); }
 function matches(pg, f, anyLang){
   if(f.q && !(pg.title+" "+loc(pg).title+" "+pg.designerName+" "+pg.categories.join(" ")).toLowerCase().includes(f.q.toLowerCase())) return false;
   if(f.skill && pg.skill!==f.skill) return false;
@@ -716,7 +716,7 @@ function renderGallery(){
 function card(p){
   const P = loc(p), img = edImgs(p, PREFS.ui).card;
   const flags = p.languages.map(l=>FLAGS[l.code]||"").join("");
-  return `<a class="card" href="#/${p.slug}">
+  return `<a class="card" href="${p.slug}/">
     <img src="${img}" alt="${esc(P.title)}" loading="lazy">
     <div class="cb">
       <h3>${esc(P.title)}</h3>
@@ -751,7 +751,7 @@ function renderPattern(base){
   const also = (pool.length?pool:others).map((x,i)=>[near(x),i,x]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(a=>a[2])
     .filter((x,i,arr)=>!arr.slice(0,i).some(y=>y.sameAs.some(s=>s.slug===x.slug))).slice(0,4);  // one colourway of the same PDF is enough
   $("#app").innerHTML = `
-  <div class="crumbs"><a href="#/">${t("nav_all")}</a> / <a href="#/?cat=${encodeURIComponent(p.categories[0])}">${esc(tCat(p.categories[0]))}</a> / ${esc(p.title)}</div>
+  <div class="crumbs"><a href="./">${t("nav_all")}</a> / <a href="./?cat=${encodeURIComponent(p.categories[0])}">${esc(tCat(p.categories[0]))}</a> / ${esc(p.title)}</div>
   <div class="hero">
     <div class="gallery"><div class="stage"><div class="main" id="main"></div><button type="button" class="pinbtn" id="pinBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-2.5 13.5c0 1.2.1 2.8.4 4.1.1.5.8.5 1 0 .3-1 .6-2.6.7-3.4.3.1.9.2 1.4.2 4 0 6-3.3 6-6.7A7 7 0 0 0 12 2z"/></svg>${t("pin_save")}</button><button type="button" class="arrow prev" id="prev" aria-label="Previous photo">‹</button><button type="button" class="arrow next" id="next" aria-label="Next photo">›</button><span class="pos" id="pos" aria-live="polite"></span></div><div class="thumbs" id="thumbs"></div><div class="band" aria-label="Pattern facts"><dl>
     <div><dt>${t("skill_l")}</dt><dd>${tSkill(p.skill)}<div class="dots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=dots?"on":""}"></i>`).join("")}</div></dd></div>
@@ -763,9 +763,9 @@ function renderPattern(base){
     <div class="buy">
       <div><p class="eyebrow">${esc(p.eyebrow)}</p><h1>${esc(p.title)}</h1><p class="kind">${kindOf(p)} <span>PDF</span></p></div>
       ${p.reviewStats?`<p class="ratingline"><span class="stars" aria-hidden="true">${"★".repeat(Math.round(p.reviewStats.avg))}${"☆".repeat(5-Math.round(p.reviewStats.avg))}</span><b>${p.reviewStats.avg.toFixed(1)}</b><a href="${p.etsyUrl||"https://littleowlshut.etsy.com/"}" target="_blank" rel="noopener">${t("rating_src",{n:p.reviewStats.count})}</a></p>`:(p.shopStats?`<p class="ratingline"><span class="stars" aria-hidden="true">${"★".repeat(Math.round(p.shopStats.avg))}</span><b>${fmtNum(p.shopStats.avg.toFixed(1))}</b><a href="https://littleowlshut.etsy.com/" target="_blank" rel="noopener">${esc((SHOP_RATING[PREFS.ui]||SHOP_RATING.EN).replace("{n}", p.shopStats.count.toLocaleString(numLocale())))}</a></p>`:"")}
-      <p class="byline">${t("designed_by")} <a href="#/?designer=${p.designerKey}">${esc(d.name)}</a> · ${t("pattern_no")} ${p.id}</p>
+      <p class="byline">${t("designed_by")} <a href="./?designer=${p.designerKey}">${esc(d.name)}</a> · ${t("pattern_no")} ${p.id}</p>
       <p class="lead">${esc(p.lead)}</p>
-      ${same?`<div class="same"><a href="#/${same.slug}" style="color:inherit">${esc(p.sameAsNote)}</a></div>`:""}
+      ${same?`<div class="same"><a href="${same.slug}/" style="color:inherit">${esc(p.sameAsNote)}</a></div>`:""}
       <div class="price" id="priceBox"></div>
       ${missing.length?`<div class="langnote">${t("not_in",{l:missing.map(langName).join(", "),a:p.languages.map(l=>langName(l.code)).join(", ")})}</div>`:""}<fieldset><legend>${t("legend")}</legend><div class="langs" id="langs">
         ${p.languages.map(l=>`<label><input type="radio" name="lang" value="${l.code}" ${l.code===lang?"checked":""}>${FLAGS[l.code]||""}${esc(langName(l.code))}${l.buy?"":` <span class="soon">· ${t("soon")}</span>`}</label>`).join("")}
@@ -817,14 +817,14 @@ function renderPattern(base){
     ${p.reviews.map(r=>`<article class="rev"><p>${esc(r.text)}</p><p class="note">${esc(r.name||"")}</p></article>`).join("")}
   </div></section>` : ""}
 
-  ${same?`<section><a class="pair" href="#/${same.slug}"><img src="${edImgs(same, PREFS.ui).hero}" alt="" loading="lazy"><div><p class="eyebrow">${t("same_e")}</p><h2>${esc(same.title)}</h2><p>${t("same_p")}</p><span class="more">${t("see_version")}</span></div></a></section>`:""}
+  ${same?`<section><a class="pair" href="${same.slug}/"><img src="${edImgs(same, PREFS.ui).hero}" alt="" loading="lazy"><div><p class="eyebrow">${t("same_e")}</p><h2>${esc(same.title)}</h2><p>${t("same_p")}</p><span class="more">${t("see_version")}</span></div></a></section>`:""}
 
   ${also.length?`<section><p class="eyebrow">${t("also_e")}</p><h2>${t("also_h")}</h2><div class="grid alsogrid">${also.map(card).join("")}</div></section>`:""}
 
-  <section id="designer"><div class="designer">${d.avatar?`<img class="mono" src="${d.avatar}" alt="${esc(d.name)}" loading="lazy">`:`<div class="mono" aria-hidden="true">${d.initials}</div>`}<div><p class="eyebrow">${t("designer_e")}</p><h2 style="font-size:1.6rem">${esc(d.name)}</h2><p>${esc(bio(d))}</p><p class="human">${t("human_line")}</p><p><a href="#/?designer=${p.designerKey}">${t("all_by",{n:esc(d.name)})}</a></p></div></div></section>
+  <section id="designer"><div class="designer">${d.avatar?`<img class="mono" src="${d.avatar}" alt="${esc(d.name)}" loading="lazy">`:`<div class="mono" aria-hidden="true">${d.initials}</div>`}<div><p class="eyebrow">${t("designer_e")}</p><h2 style="font-size:1.6rem">${esc(d.name)}</h2><p>${esc(bio(d))}</p><p class="human">${t("human_line")}</p><p><a href="./?designer=${p.designerKey}">${t("all_by",{n:esc(d.name)})}</a></p></div></div></section>
 
   ${moreByDesigner.length?`<section><p class="eyebrow">${t("more_e")}</p><h2>${t("more_h",{n:esc(d.name)})}</h2>
-    <div class="moredesign">${moreByDesigner.map(x=>{const xp=loc(x); return `<a href="#/${x.slug}"><img src="${edImgs(x,PREFS.ui).card}" alt="${esc(xp.title)}" loading="lazy"><span>${esc(xp.title)}</span></a>`;}).join("")}</div>
+    <div class="moredesign">${moreByDesigner.map(x=>{const xp=loc(x); return `<a href="${x.slug}/"><img src="${edImgs(x,PREFS.ui).card}" alt="${esc(xp.title)}" loading="lazy"><span>${esc(xp.title)}</span></a>`;}).join("")}</div>
   </section>`:""}
 
   <section><p class="eyebrow">${t("questions_e")}</p><h2>${t("before_buy")}</h2><div class="faq">
@@ -893,7 +893,7 @@ function renderPattern(base){
   $("#toLangs").onclick = e => { e.preventDefault(); $("#langs").scrollIntoView({behavior:"smooth",block:"center"}); };
   $("#pinBtn").onclick = () => {
     const img = slides[0] ? slides[0].thumb || (slides[0].html.match(/src="([^"]+)"/)||[])[1] : edImgs(base, lang).hero;
-    const href = location.href.split("#")[0] + "#/" + p.slug;
+    const href = ROOT + p.slug + "/";
     window.open(`https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(href)}&media=${encodeURIComponent(img)}&description=${encodeURIComponent(p.title+" — "+t("pin_desc"))}`, "_blank", "noopener,width=750,height=650");
   };
 
@@ -953,7 +953,7 @@ function basketRender(){
     .filter((o,i,arr)=>!arr.slice(0,i).some(y=>y.l.pid===o.l.pid || y.pg.sameAs.some(s=>s.slug===o.pg.slug))).slice(0,2);
   $("#bAlso").innerHTML = sug.length ? `<b style="font-size:.9rem">${BT.also}</b>` + sug.map((o,i)=>`<div style="display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center">
       <img src="${edImgs(o.pg,o.l.code).card}" alt="" style="width:56px;height:45px;object-fit:cover;border-radius:6px">
-      <div><a href="#/${o.pg.slug}" style="color:inherit;font-weight:700">${esc(loc(o.pg).title)}</a><br><small>${FLAGS[o.l.code]||""} PDF: ${esc(langName(o.l.code))} · ${fmt(o.l.price ?? o.pg.price)}</small></div>
+      <div><a href="${o.pg.slug}/" style="color:inherit;font-weight:700">${esc(loc(o.pg).title)}</a><br><small>${FLAGS[o.l.code]||""} PDF: ${esc(langName(o.l.code))} · ${fmt(o.l.price ?? o.pg.price)}</small></div>
       <button type="button" class="clear" data-s="${i}">+ ${BT.add}</button></div>`).join("") : "";
   $("#bAlso").querySelectorAll("button[data-s]").forEach(btn=>btn.onclick=()=>{ const o=sug[+btn.dataset.s]; basketAdd({pid:o.l.pid, slug:o.pg.slug, title:loc(o.pg).title, lang:o.l.code, price:o.l.price ?? o.pg.price, img:edImgs(o.pg,o.l.code).card}); });
   $("#bAlso").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#basketDlg").close());
@@ -1021,11 +1021,34 @@ async function checkout(){
 }
 document.addEventListener("click", e => { if(e.target && e.target.id === "bGo") checkout(); if(e.target && e.target.id === "bClose") $("#basketDlg").close(); });
 
-/* ---------- router ---------- */
+/* ---------- router ----------
+   Every pattern has its own plain address (<site>/<name>/). All of them load this same page; ROOT is the site's
+   top address and a <base> tag pins every relative link and image to it, whichever address the page was opened at. */
+const ROOT = new URL(".", document.baseURI).href, HOME_TITLE = document.title;
+(function(){ let b = document.querySelector("base"); if(!b){ b = document.createElement("base"); document.head.prepend(b); } b.href = ROOT; })();
+function slugOf(u){ return decodeURIComponent(u.pathname.slice(new URL(ROOT).pathname.length)).replace(/index\.html$/,"").replace(/\/+$/,""); }
+function nav(url){ history.pushState(null, "", url); route(); }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if(!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const u = new URL(a.href);
+  if(u.origin !== location.origin || !u.href.startsWith(ROOT) || u.hash.length > 1) return;
+  const sl = slugOf(u);
+  if(sl && !DATA.pages.some(p=>p.slug===sl) && !(DATA.oldSlugs||{})[sl]) return;  // thanks page, files: ordinary link
+  e.preventDefault();
+  const samePage = sl !== slugOf(location);
+  nav(u.href); if(samePage) window.scrollTo(0, 0);
+});
+window.addEventListener("popstate", route);
 function route(){
-  let h = location.hash.replace(/^#\/?/,"").split("?")[0];
-  if((DATA.oldSlugs||{})[h]){ history.replaceState(null,"","#/"+DATA.oldSlugs[h]); h = DATA.oldSlugs[h]; }
+  if(location.hash.startsWith("#/")){  // links from before the site had plain page addresses (#/name)
+    const [a, q] = location.hash.slice(2).split("?"), sl = (DATA.oldSlugs||{})[a] || a;
+    history.replaceState(null, "", ROOT + (sl ? sl + "/" : "") + (q ? "?" + q : ""));
+  }
+  let h = slugOf(location);
+  if((DATA.oldSlugs||{})[h]){ h = DATA.oldSlugs[h]; history.replaceState(null, "", ROOT + h + "/"); }
   const p = DATA.pages.find(x=>x.slug===h);
+  document.title = p ? `${loc(p).title} · ${kindOf(p)} (PDF) · LittleOwlsHut` : HOME_TITLE;
   window._rerender = null;
   p ? renderPattern(p) : renderGallery();
   applyUnits();
@@ -1037,8 +1060,8 @@ function applyChrome(){
   const ext = (h,l) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`, M = "https://www.littleowlshut.com";
   { const F = feedbackText(); $("#fbBand").innerHTML = `<h2>${esc(F.head)}</h2><p>${esc(F.intro)}</p><button type="button" onclick="openFeedback()">💬 ${esc(F.link)}</button>`; }
   $("#siteFoot").innerHTML = `<div class="wrap"><div class="fgrid">
-    <div class="fbrand"><a class="brand" href="#/"><img class="logo" src="logo.png" alt="" width="45" height="40">LittleOwlsHut <span>Patterns</span></a><p class="ftag">${t("f_tag")}</p><a class="fmail" href="mailto:info@littleowlshut.com">info@littleowlshut.com</a></div>
-    <div><h4>${t("f_shop")}</h4><a href="#/">${t("nav_all")}</a><a href="#/?cat=Dolls">${t("nav_dolls")}</a><a href="#/?cat=Halloween">${t("nav_halloween")}</a><a href="#/?cat=Christmas">${t("nav_christmas")}</a></div>
+    <div class="fbrand"><a class="brand" href="./"><img class="logo" src="logo.png" alt="" width="45" height="40">LittleOwlsHut <span>Patterns</span></a><p class="ftag">${t("f_tag")}</p><a class="fmail" href="mailto:info@littleowlshut.com">info@littleowlshut.com</a></div>
+    <div><h4>${t("f_shop")}</h4><a href="./">${t("nav_all")}</a><a href="./?cat=Dolls">${t("nav_dolls")}</a><a href="./?cat=Halloween">${t("nav_halloween")}</a><a href="./?cat=Christmas">${t("nav_christmas")}</a></div>
     <div><h4>${t("f_about")}</h4>${ext(M, t("f_kate"))}${ext(M+"/blog", t("f_blog"))}${ext(M+"/contact", t("f_contact"))}${ext(M, t("f_main"))}</div>
     <div class="ffind"><h4>${t("f_find")}</h4><div class="ftwo">${ext("https://littleowlshut.etsy.com/","Etsy")}${ext("https://www.instagram.com/littleowlshut/","Instagram")}${ext("https://www.ravelry.com/designers/little-owls-hut","Ravelry")}${ext("https://www.facebook.com/Littleowlshut/","Facebook")}${ext("https://www.crazypatterns.net/en/search?keyword=littleowlshut","CrazyPatterns")}${ext("https://ie.pinterest.com/LittleOwlsHut/","Pinterest")}<span></span>${ext("https://www.tiktok.com/@littleowlshut_crochet","TikTok")}</div></div>
   </div><div class="fcopy"><span>${t("f_copy",{y:new Date().getFullYear()})}</span><div class="pays">${PAYS}</div></div></div>`;
@@ -1089,7 +1112,7 @@ $("#setBtn").onclick = openSettings;
 applyChrome();
 $("#basketBtn").onclick = openBasket; basketRender();
 let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2600); }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { if(location.hash.startsWith("#/")) route(); });
 route();
 // use Wix's own exchange rate for the visitor's currency, so the price shown here matches the Wix checkout
 async function loadRate(c){
